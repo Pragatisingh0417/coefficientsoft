@@ -116,23 +116,23 @@ export default function Hero() {
             {...enter(0.2)}
             className="max-w-[460px] text-[16px] leading-[1.8] text-[#b0b7ca] sm:text-[17px]"
           >
-            We build digital products, software, and connected experiences that
-            make ambitious ideas useful in the real world.
+            We build powerful digital experiences, intelligent software, and
+            growth-driven strategies that help businesses move forward.
             <TypewriterPhrase reduceMotion={Boolean(reduceMotion)} />
           </motion.p>
 
           <motion.div {...enter(0.3)} className="mt-8 flex flex-wrap gap-3">
             <Link className={primaryButton} href="/contact">
-              Start a project <ArrowUpRight size={17} aria-hidden="true" />
+              Let&apos;s Talk About Your Project <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <Link className={secondaryButton} href="/services">
-              Explore services
+            <Link className={secondaryButton} href="/portfolio">
+              Explore Our Work
             </Link>
           </motion.div>
 
           <motion.a
             {...enter(0.4)}
-            href="#connected-experiences"
+            href="#services"
             className="mt-10 inline-flex items-center gap-2.5 text-[12px] text-[#9aa4bb] transition-colors hover:text-white md:mt-14"
           >
             <ArrowDown size={15} className="text-blue" aria-hidden="true" />

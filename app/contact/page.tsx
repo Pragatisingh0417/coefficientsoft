@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import AssetFrame from "../components/layout/AssetFrame";
 import PageBanner from "../components/layout/PageBanner";
 import ContactForm from "../components/sections/ContactForm";
 import { siteImages } from "../data/site-images";
+
+export const metadata: Metadata = {
+  title: "Contact CoefficientSoft",
+  description:
+    "Tell CoefficientSoft about your software, website, digital marketing, or creative project enquiry.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

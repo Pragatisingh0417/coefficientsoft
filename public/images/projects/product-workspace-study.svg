@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="105" y1="30" x2="1500" y2="950" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29203c"/>
+      <stop offset="1" stop-color="#10121f"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="510" y1="230" x2="1120" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0e2c9"/>
+      <stop offset="1" stop-color="#d9c2ed"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="681" y1="359" x2="1044" y2="632" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a683e8"/>
+      <stop offset="1" stop-color="#6253b7"/>
+    </linearGradient>
+    <filter id="shadow" x="350" y="107" width="900" height="824" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="25"/>
+      <feOffset dy="18"/>
+      <feColorMatrix values="0 0 0 0 0.02 0 0 0 0 0.01 0 0 0 0 0.06 0 0 0 .4 0"/>
+      <feBlend in2="SourceGraphic" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" stroke="#fff" stroke-opacity=".06"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v1000H0z" opacity=".45"/>
+  <circle cx="1420" cy="142" r="248" fill="#d78df7" fill-opacity=".09"/>
+  <circle cx="173" cy="875" r="263" fill="#e1c36d" fill-opacity=".07"/>
+
+  <g fill="#f3e9d8" font-family="Arial, sans-serif">
+    <text x="118" y="362" font-size="12" font-weight="700" letter-spacing="2.4" fill="#dcbcff">PRODUCT STUDIO / 01</text>
+    <path d="M118 383h202" stroke="#dcbcff" stroke-opacity=".6"/>
+    <text x="118" y="422" font-size="16" fill-opacity=".82">A product experience</text>
+    <text x="118" y="449" font-size="16" fill-opacity=".82">shaped around clear</text>
+    <text x="118" y="476" font-size="16" fill-opacity=".82">choices and useful flow.</text>
+    <circle cx="338" cy="383" r="4" fill="#e2c4ff"/>
+    <text x="1240" y="844" font-size="11" font-weight="700" letter-spacing="1.8" fill="#ddd1e8">PRODUCT / WORKSPACE / INTERFACE</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="424" y="142" width="780" height="672" rx="26" fill="#0b0c16" stroke="#f4e8ff" stroke-opacity=".42" stroke-width="2"/>
+    <path d="M450 169a9 9 0 0 1 9-9h710a9 9 0 0 1 9 9v43H450v-43Z" fill="#211c2d"/>
+    <circle cx="480" cy="190" r="5" fill="#ff9eae"/>
+    <circle cx="500" cy="190" r="5" fill="#f3d37e"/>
+    <circle cx="520" cy="190" r="5" fill="#9ad7b1"/>
+    <rect x="552" y="186" width="132" height="8" rx="4" fill="#f3e9f7" fill-opacity=".38"/>
+    <rect x="450" y="212" width="728" height="568" fill="url(#paper)"/>
+    <path d="M450 212h728v568H450z" fill="url(#grid)" opacity=".42"/>
+    <text x="493" y="261" fill="#3c3150" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.1">A MORE HUMAN WORKSPACE</text>
+    <text x="493" y="317" fill="#2b2340" font-family="Arial, sans-serif" font-size="36" font-weight="700">Make space</text>
+    <text x="493" y="359" fill="#2b2340" font-family="Arial, sans-serif" font-size="36" font-weight="700">for good work.</text>
+    <text x="493" y="389" fill="#655c70" font-family="Arial, sans-serif" font-size="12">A calmer way to bring plans, people, and progress together.</text>
+    <rect x="493" y="413" width="127" height="32" rx="16" fill="#342744"/>
+    <text x="556" y="434" fill="#fff5e8" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" letter-spacing=".8">OPEN YOUR SPACE</text>
+
+    <rect x="493" y="480" width="314" height="252" rx="14" fill="#fbf4e8" stroke="#342744" stroke-opacity=".15"/>
+    <text x="519" y="514" fill="#3d3451" font-family="Arial, sans-serif" font-size="13" font-weight="700">The week, in focus</text>
+    <text x="519" y="536" fill="#837b8c" font-family="Arial, sans-serif" font-size="10">A simple rhythm for the work ahead</text>
+    <path d="M519 568h262m-262 42h262m-262 42h262m-262 42h262" stroke="#493a5b" stroke-opacity=".09"/>
+    <text x="523" y="587" fill="#746b7b" font-family="Arial, sans-serif" font-size="9">MON</text>
+    <text x="523" y="629" fill="#746b7b" font-family="Arial, sans-serif" font-size="9">TUE</text>
+    <text x="523" y="671" fill="#746b7b" font-family="Arial, sans-serif" font-size="9">WED</text>
+    <text x="523" y="713" fill="#746b7b" font-family="Arial, sans-serif" font-size="9">THU</text>
+    <rect x="565" y="572" width="126" height="27" rx="7" fill="#d9c4f2"/>
+    <text x="578" y="590" fill="#39294d" font-family="Arial, sans-serif" font-size="9" font-weight="700">Shape the first idea</text>
+    <rect x="650" y="614" width="121" height="27" rx="7" fill="#b9daca"/>
+    <text x="663" y="632" fill="#294237" font-family="Arial, sans-serif" font-size="9" font-weight="700">Review together</text>
+    <rect x="566" y="656" width="154" height="27" rx="7" fill="#f1c68e"/>
+    <text x="579" y="674" fill="#553b29" font-family="Arial, sans-serif" font-size="9" font-weight="700">Make the next move</text>
+    <rect x="755" y="480" width="397" height="252" rx="14" fill="url(#violet)"/>
+    <circle cx="1078" cy="526" r="80" fill="#f4d184" fill-opacity=".86"/>
+    <path d="M998 526c42-30 111-31 160-4m-144 42c38 17 95 18 132 2m-115-119c-19 47-19 94 0 142m49-142c19 47 19 94 0 142" stroke="#fff4d6" stroke-opacity=".68" stroke-width="2"/>
+    <circle cx="1121" cy="465" r="8" fill="#b7f28d"/>
+    <text x="783" y="531" fill="#fff5e8" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">YOUR NEXT CHAPTER</text>
+    <text x="783" y="574" fill="#fff" font-family="Arial, sans-serif" font-size="24" font-weight="700">A little more</text>
+    <text x="783" y="603" fill="#fff" font-family="Arial, sans-serif" font-size="24" font-weight="700">clarity, every day.</text>
+    <text x="783" y="638" fill="#f0e9fa" font-family="Arial, sans-serif" font-size="10">Bring the moving parts into one</text>
+    <text x="783" y="654" fill="#f0e9fa" font-family="Arial, sans-serif" font-size="10">considered product experience.</text>
+    <path d="M424 814h780l-74 32H498l-74-32Z" fill="#11111b" stroke="#f4e8ff" stroke-opacity=".3"/>
+    <path d="M762 822h104l22 9H740l22-9Z" fill="#ddd0e9" fill-opacity=".28"/>
+  </g>
+
+  <g transform="rotate(8 1321 590)">
+    <rect x="1230" y="349" width="184" height="392" rx="27" fill="#090b14" stroke="#e9ddf3" stroke-opacity=".68" stroke-width="2"/>
+    <rect x="1243" y="367" width="158" height="355" rx="18" fill="#eee2cf"/>
+    <rect x="1290" y="376" width="64" height="6" rx="3" fill="#756d7c"/>
+    <rect x="1243" y="402" width="158" height="123" fill="url(#violet)"/>
+    <circle cx="1330" cy="463" r="42" fill="#f4d184"/>
+    <path d="M1288 463c23-15 58-19 84-5m-75 34c23 11 44 12 68 2m-59-73c-11 20-12 45-3 72m23-72c11 20 12 45 3 72" stroke="#fff4d6" stroke-opacity=".68" stroke-width="1.5"/>
+    <text x="1260" y="552" fill="#40344c" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1">YOUR WORKSPACE</text>
+    <text x="1260" y="582" fill="#302440" font-family="Arial, sans-serif" font-size="16" font-weight="700">Make space</text>
+    <text x="1260" y="602" fill="#302440" font-family="Arial, sans-serif" font-size="16" font-weight="700">for good work.</text>
+    <rect x="1260" y="623" width="124" height="34" rx="17" fill="#342744"/>
+    <text x="1322" y="644" fill="#fff5e8" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="middle">GET STARTED</text>
+    <rect x="1260" y="677" width="124" height="5" rx="2.5" fill="#665a6f" fill-opacity=".23"/>
+    <rect x="1276" y="690" width="92" height="5" rx="2.5" fill="#665a6f" fill-opacity=".16"/>
+  </g>
+</svg>

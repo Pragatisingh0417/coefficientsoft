@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  ArrowUp,
   ArrowRight,
   CheckCircle2,
   LoaderCircle,
@@ -18,9 +19,8 @@ import {
 } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-
-const contactNumber = "+919334742306";
-const formattedNumber = "+91 93347 42306";
+import { serviceOptions } from "../../data/division-services";
+import { siteConfig } from "../../data/site-config";
 
 const buttonBase =
   "grid size-[60px] place-items-center rounded-full text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:size-[68px]";
@@ -35,18 +35,9 @@ const callbackSchema = z.object({
 type CallbackValues = z.infer<typeof callbackSchema>;
 type Feedback = { tone: "success" | "error"; message: string };
 
-const serviceOptions = [
-  "Digital Marketing & Advertising",
-  "SaaS & Software Products",
-  "Website Development",
-  "Mobile App Development",
-  "Custom Software & Integrations",
-  "Career Counselling",
-  "Not sure yet",
-];
-
 export default function FloatingContactButtons() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const {
@@ -58,6 +49,14 @@ export default function FloatingContactButtons() {
     resolver: zodResolver(callbackSchema),
     defaultValues: { phone: "", service: "Not sure yet" },
   });
+
+  useEffect(() => {
+    const updateVisibility = () => setShowBackToTop(window.scrollY > 480);
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -136,56 +135,63 @@ export default function FloatingContactButtons() {
 
   return (
     <>
-      <aside
-        aria-label="Quick contact"
-        className="fixed bottom-6 right-5 z-[60] flex flex-col items-center gap-4 sm:bottom-8 sm:right-8 sm:gap-5"
-      >
-        <a
-          aria-label={`Chat on WhatsApp at ${formattedNumber}`}
-          className={`${buttonBase} bg-[#00c853] hover:bg-[#00b84c]`}
-          href={`https://wa.me/${contactNumber.slice(1)}`}
-          rel="noopener noreferrer"
-          target="_blank"
+      {(siteConfig.whatsapp || siteConfig.phone) && (
+        <aside
+          aria-label="Quick contact"
+          className="fixed bottom-5 right-20 z-[60] flex flex-row items-center gap-2 sm:bottom-8 sm:right-8 sm:flex-col sm:gap-5"
         >
-          <svg
-            aria-hidden="true"
-            className="size-7"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M20 11.6a8.1 8.1 0 0 1-11.9 7.1L4 20l1.3-4A8.1 8.1 0 1 1 20 11.6Z"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.3-.1.5.5.9 1.2 1.5 2.1 2 .2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1-.7 1.4-.5.4-1.1.6-1.8.5-.7-.1-1.7-.5-2.8-1.5-1.3-1.1-2.1-2.5-2.3-3.4-.2-.9 0-1.6.4-2.1Z"
-              fill="currentColor"
-            />
-          </svg>
-        </a>
-        <a
-          aria-label={`Call ${formattedNumber}`}
-          className={`${buttonBase} bg-[#2f80ff] hover:bg-[#2172f3]`}
-          href={`tel:${contactNumber}`}
-        >
-          <Phone aria-hidden="true" className="size-7 fill-current" />
-        </a>
-      </aside>
+          {siteConfig.whatsapp && (
+            <a
+              aria-label="Chat on WhatsApp"
+              className={`${buttonBase} bg-[#00c853] hover:bg-[#00b84c]`}
+              href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon />
+            </a>
+          )}
+          {siteConfig.phone && (
+            <a
+              aria-label={`Call ${siteConfig.phone}`}
+              className={`${buttonBase} bg-[#2f80ff] hover:bg-[#2172f3]`}
+              href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}
+            >
+              <Phone aria-hidden="true" className="size-7 fill-current" />
+            </a>
+          )}
+        </aside>
+      )}
 
       <button
         aria-label="Open request a call back form"
         aria-controls="callback-drawer"
         aria-expanded={isOpen}
-        className="fixed right-0 top-1/2 z-[60] flex -translate-y-1/2 rotate-180 items-center gap-2 rounded-l-lg border border-[#53d7ff]/35 bg-[#087fff] px-3 py-5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(8,127,255,0.28)] transition hover:bg-[#2690ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [writing-mode:vertical-rl]"
+        className="fixed bottom-5 right-5 z-[60] flex size-12 items-center justify-center rounded-full border border-[#53d7ff]/35 bg-[#087fff] text-sm font-semibold text-white shadow-[0_8px_30px_rgba(8,127,255,0.28)] transition hover:bg-[#2690ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:bottom-auto sm:right-0 sm:top-1/2 sm:size-auto sm:-translate-y-1/2 sm:rotate-180 sm:gap-2 sm:rounded-l-lg sm:rounded-r-none sm:px-3 sm:py-5 sm:[writing-mode:vertical-rl]"
         onClick={() => setIsOpen(true)}
         type="button"
       >
-        <Phone size={17} aria-hidden="true" />
-        Request a Call Back
+        <Phone size={20} aria-hidden="true" className="sm:size-[17px]" />
+        <span className="hidden sm:inline">Request a Call Back</span>
       </button>
+
+      {showBackToTop && (
+        <button
+          aria-label="Back to top"
+          className="fixed bottom-[5.25rem] right-5 z-[60] grid size-11 place-items-center rounded-full border border-white/15 bg-[#101020] text-white shadow-[0_8px_24px_rgba(0,0,0,0.3)] transition hover:border-[#53d7ff]/50 hover:text-[#8bdcff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53d7ff] sm:bottom-8 sm:right-[6rem]"
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "instant"
+                : "smooth",
+            })
+          }
+          type="button"
+        >
+          <ArrowUp aria-hidden="true" size={19} />
+        </button>
+      )}
 
       <div
         aria-hidden={!isOpen}
@@ -329,15 +335,17 @@ export default function FloatingContactButtons() {
                   </>
                 )}
               </button>
-              <p className="mb-0 text-center text-xs text-[#8d98aa]">
-                Prefer to call now?{" "}
-                <a
-                  className="text-[#86caff] underline underline-offset-2"
-                  href={`tel:${contactNumber}`}
-                >
-                  {formattedNumber}
-                </a>
-              </p>
+              {siteConfig.phone && (
+                <p className="mb-0 text-center text-xs text-[#8d98aa]">
+                  Prefer to call now?{" "}
+                  <a
+                    className="text-[#86caff] underline underline-offset-2"
+                    href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}
+                  >
+                    {siteConfig.phone}
+                  </a>
+                </p>
+              )}
             </form>
         </section>
       </div>
@@ -382,3 +390,25 @@ const CallbackField = forwardRef<HTMLInputElement, CallbackFieldProps>(
     );
   }
 );
+
+function WhatsAppIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-8"
+      fill="none"
+      viewBox="0 0 32 32"
+    >
+      <path
+        d="M16 3.2A12.6 12.6 0 0 0 5.18 22.26L4 28l5.9-1.54A12.6 12.6 0 1 0 16 3.2Z"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+      <path
+        d="M12.15 10.1c-.25-.56-.52-.57-.76-.58h-.65c-.23 0-.61.09-.93.44-.32.35-1.22 1.19-1.22 2.9s1.25 3.36 1.42 3.59c.18.23 2.42 3.87 5.97 5.27 2.95 1.16 3.55.93 4.19.87.64-.06 2.07-.84 2.36-1.65.29-.81.29-1.5.2-1.65-.09-.14-.32-.23-.67-.41-.35-.17-2.07-1.02-2.39-1.13-.32-.12-.55-.18-.78.17-.23.35-.9 1.13-1.1 1.36-.2.23-.41.26-.76.09-.35-.18-1.48-.55-2.82-1.75-1.04-.93-1.74-2.08-1.94-2.43-.2-.35-.02-.54.15-.71.15-.15.35-.41.53-.61.17-.2.23-.35.35-.58.12-.23.06-.44-.03-.61-.09-.18-.78-1.9-1.07-2.58Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

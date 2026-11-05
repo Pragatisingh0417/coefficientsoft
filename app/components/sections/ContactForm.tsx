@@ -5,27 +5,30 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-
-const serviceOptions = [
-  "Digital Marketing & Advertising",
-  "SaaS & Software Products",
-  "Website Development",
-  "Mobile App Development",
-  "Custom Software & Integrations",
-  "Career Counselling",
-  "Not sure yet",
-];
+import { serviceOptions } from "../../data/division-services";
 
 const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name."),
-  email: z.string().trim().email("Please enter a valid email address."),
+  name: z.string().trim().min(2, "Please enter your name.").max(120),
+  email: z.string().trim().email("Please enter a valid email address.").max(254),
+  phone: z
+    .string()
+    .trim()
+    .max(30)
+    .regex(/^[+0-9()\-\s.]*$/, "Please enter a valid phone number.")
+    .refine(
+      (value) => !value || value.replace(/\D/g, "").length >= 7,
+      "Please enter a valid phone number."
+    )
+    .optional()
+    .or(z.literal("")),
   company: z.string().trim().max(120).optional().or(z.literal("")),
   service: z.string().trim().min(1, "Please choose a service."),
   budget: z.string().trim().max(60).optional().or(z.literal("")),
   projectDescription: z
     .string()
     .trim()
-    .min(20, "Please describe the project in a bit more detail."),
+    .min(20, "Please describe the project in a bit more detail.")
+    .max(4000),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
@@ -50,8 +53,9 @@ export default function ContactForm({
     resolver: zodResolver(contactSchema),
     defaultValues: {
       company: "",
+      phone: "",
       budget: defaultBudget,
-      service: defaultService,
+      service: serviceOptions.includes(defaultService) ? defaultService : "",
     },
   });
 
@@ -142,6 +146,24 @@ export default function ContactForm({
           </div>
         )}
 
+        {!compact && (
+          <div className="flex min-w-0 flex-col gap-2">
+            <label className="text-[13px] font-semibold text-[#d9e1ef]" htmlFor="phone">Phone number (optional)</label>
+            <input
+              id="phone"
+              type="tel"
+              autoComplete="tel"
+              className="min-h-[54px] w-full border border-white/15 bg-[#090a17] px-4 py-3 text-[16px] text-white focus:border-[#53d7ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/60"
+              {...register("phone")}
+              aria-invalid={!!errors.phone}
+              aria-describedby={errors.phone ? "phone-error" : undefined}
+            />
+            {errors.phone && (
+              <span id="phone-error" className="text-[12px] text-[#ffb4b4]">{errors.phone.message}</span>
+            )}
+          </div>
+        )}
+
         <div className="flex min-w-0 flex-col gap-2">
           <label className="text-[13px] font-semibold text-[#d9e1ef]" htmlFor="service">Service of interest</label>
           <select
@@ -161,17 +183,20 @@ export default function ContactForm({
           )}
         </div>
 
-        <div className="flex min-w-0 flex-col gap-2">
-          <label className="text-[13px] font-semibold text-[#d9e1ef]" htmlFor="budget">Project budget (optional)</label>
-          <input id="budget" placeholder="Not sure yet" className="min-h-[54px] w-full border border-white/15 bg-[#090a17] px-4 py-3 text-[16px] text-white placeholder:text-[#778397] focus:border-[#53d7ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/60" {...register("budget")} />
-        </div>
+        {!compact && (
+          <div className="flex min-w-0 flex-col gap-2">
+            <label className="text-[13px] font-semibold text-[#d9e1ef]" htmlFor="budget">Project budget (optional)</label>
+            <input id="budget" placeholder="Not sure yet" className="min-h-[54px] w-full border border-white/15 bg-[#090a17] px-4 py-3 text-[16px] text-white placeholder:text-[#778397] focus:border-[#53d7ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/60" {...register("budget")} />
+          </div>
+        )}
 
         <div className="flex min-w-0 flex-col gap-2 sm:col-span-2">
           <label className="text-[13px] font-semibold text-[#d9e1ef]" htmlFor="projectDescription">Project description</label>
           <textarea
             id="projectDescription"
-            rows={compact ? 4 : 6}
-            className={`${compact ? "min-h-[120px]" : "min-h-[150px]"} w-full resize-y border border-white/15 bg-[#090a17] px-4 py-3 text-[16px] leading-[1.6] text-white focus:border-[#53d7ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/60`}
+            rows={compact ? 3 : 6}
+            placeholder={compact ? "What are you looking to build or improve?" : undefined}
+            className={`${compact ? "min-h-[96px]" : "min-h-[150px]"} w-full resize-y border border-white/15 bg-[#090a17] px-4 py-3 text-[16px] leading-[1.6] text-white placeholder:text-[#778397] focus:border-[#53d7ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/60`}
             {...register("projectDescription")}
             aria-invalid={!!errors.projectDescription}
             aria-describedby={
@@ -188,7 +213,7 @@ export default function ContactForm({
 
       <div className="mt-6">
         <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2.5 border border-blue bg-blue px-5 text-[15px] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#2690ff] disabled:cursor-not-allowed disabled:opacity-60" disabled={isSubmitting}>
-          {isSubmitting ? "Sending..." : "Send inquiry"}
+          {isSubmitting ? "Sending..." : compact ? "Request a quote" : "Send inquiry"}
           <ArrowRight size={18} />
         </button>
       </div>

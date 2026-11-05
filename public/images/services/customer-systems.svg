@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="20" x2="1180" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#342a25"/>
+      <stop offset="1" stop-color="#151820"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="175" y1="145" x2="1024" y2="622" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#222b37"/>
+      <stop offset="1" stop-color="#151b26"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="464" y1="351" x2="969" y2="351" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dfa771"/>
+      <stop offset=".55" stop-color="#e7c77f"/>
+      <stop offset="1" stop-color="#80c4b5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v750H0z"/>
+  <circle cx="1054" cy="116" r="177" fill="#dba46f" fill-opacity=".1"/>
+  <circle cx="152" cy="676" r="206" fill="#74c9b0" fill-opacity=".08"/>
+  <rect x="106" y="90" width="988" height="570" rx="22" fill="#0c1018" stroke="#f4e5cf" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M128 113a8 8 0 0 1 8-8h928a8 8 0 0 1 8 8v42H128v-42Z" fill="#25252b"/>
+  <circle cx="158" cy="134" r="5" fill="#ee9b87"/>
+  <circle cx="178" cy="134" r="5" fill="#efd07f"/>
+  <circle cx="198" cy="134" r="5" fill="#9bd1a2"/>
+  <rect x="231" y="130" width="146" height="8" rx="4" fill="#efe9e1" fill-opacity=".36"/>
+  <rect x="128" y="155" width="966" height="483" fill="url(#panel)"/>
+  <rect x="128" y="155" width="177" height="483" fill="#1a202a"/>
+  <circle cx="165" cy="199" r="15" fill="#dba46f" fill-opacity=".18" stroke="#e8bd8d" stroke-opacity=".72"/>
+  <path d="M157 199h16m-8-8v16" stroke="#f7dfb9" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="190" y="196" width="91" height="7" rx="3.5" fill="#e6ecf1" fill-opacity=".48"/>
+  <rect x="148" y="243" width="137" height="31" rx="5" fill="#dba46f" fill-opacity=".15"/>
+  <rect x="160" y="255" width="83" height="6" rx="3" fill="#f0c99d"/>
+  <rect x="160" y="298" width="90" height="6" rx="3" fill="#dce4ee" fill-opacity=".24"/>
+  <rect x="160" y="335" width="103" height="6" rx="3" fill="#dce4ee" fill-opacity=".2"/>
+  <rect x="160" y="372" width="76" height="6" rx="3" fill="#dce4ee" fill-opacity=".2"/>
+  <rect x="160" y="409" width="92" height="6" rx="3" fill="#dce4ee" fill-opacity=".2"/>
+  <text x="343" y="205" fill="#eef2f6" font-family="Arial, sans-serif" font-size="21" font-weight="700">Customer workspace</text>
+  <text x="343" y="228" fill="#aeb9c4" font-family="Arial, sans-serif" font-size="11">A connected view of the conversations that matter.</text>
+  <rect x="918" y="185" width="138" height="31" rx="15" fill="#7bc8aa" fill-opacity=".12" stroke="#7bc8aa" stroke-opacity=".35"/>
+  <circle cx="937" cy="200" r="4" fill="#87d4b8"/>
+  <text x="990" y="204" fill="#c7eedc" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing=".8">TEAM VIEW</text>
+
+  <rect x="343" y="263" width="438" height="158" rx="13" fill="#202c39" stroke="#fff" stroke-opacity=".1"/>
+  <text x="370" y="297" fill="#e7edf3" font-family="Arial, sans-serif" font-size="13" font-weight="700">A shared customer journey</text>
+  <text x="370" y="318" fill="#9eacb8" font-family="Arial, sans-serif" font-size="10">From first conversation to lasting relationship</text>
+  <path d="M394 363h335" stroke="url(#accent)" stroke-width="2"/>
+  <circle cx="402" cy="363" r="11" fill="#2b3846" stroke="#e6b07d" stroke-width="2"/>
+  <circle cx="508" cy="363" r="11" fill="#2b3846" stroke="#e6c982" stroke-width="2"/>
+  <circle cx="615" cy="363" r="11" fill="#2b3846" stroke="#b6c98a" stroke-width="2"/>
+  <circle cx="721" cy="363" r="11" fill="#2b3846" stroke="#83cebb" stroke-width="2"/>
+  <text x="402" y="395" fill="#aebcc7" font-family="Arial, sans-serif" font-size="8" text-anchor="middle">DISCOVER</text>
+  <text x="508" y="395" fill="#aebcc7" font-family="Arial, sans-serif" font-size="8" text-anchor="middle">CONNECT</text>
+  <text x="615" y="395" fill="#aebcc7" font-family="Arial, sans-serif" font-size="8" text-anchor="middle">SUPPORT</text>
+  <text x="721" y="395" fill="#aebcc7" font-family="Arial, sans-serif" font-size="8" text-anchor="middle">GROW</text>
+
+  <rect x="803" y="263" width="253" height="158" rx="13" fill="#202c39" stroke="#fff" stroke-opacity=".1"/>
+  <circle cx="849" cy="310" r="25" fill="#cb9d80"/>
+  <circle cx="849" cy="301" r="9" fill="#efcfaa"/>
+  <path d="M830 327c7-21 31-23 39 0" fill="#efd0a7"/>
+  <text x="889" y="303" fill="#edf1f4" font-family="Arial, sans-serif" font-size="12" font-weight="700">A shared record</text>
+  <text x="889" y="323" fill="#9eacb8" font-family="Arial, sans-serif" font-size="9">History, context, next steps</text>
+  <rect x="830" y="359" width="195" height="5" rx="2.5" fill="#d8e1e9" fill-opacity=".23"/>
+  <rect x="830" y="374" width="166" height="5" rx="2.5" fill="#d8e1e9" fill-opacity=".17"/>
+  <rect x="830" y="389" width="181" height="5" rx="2.5" fill="#d8e1e9" fill-opacity=".17"/>
+
+  <rect x="343" y="439" width="713" height="166" rx="13" fill="#202c39" stroke="#fff" stroke-opacity=".1"/>
+  <text x="370" y="473" fill="#e7edf3" font-family="Arial, sans-serif" font-size="13" font-weight="700">Recent activity</text>
+  <path d="M370 490h658m-658 36h658m-658 36h658m-658 36h658" stroke="#fff" stroke-opacity=".07"/>
+  <circle cx="388" cy="508" r="7" fill="#dfaa7a" fill-opacity=".7"/>
+  <text x="408" y="512" fill="#dce4ea" font-family="Arial, sans-serif" font-size="9">New enquiry added to the shared workspace</text>
+  <text x="1002" y="512" fill="#95a4b1" font-family="Arial, sans-serif" font-size="8" text-anchor="end">TODAY</text>
+  <circle cx="388" cy="544" r="7" fill="#d7c57f" fill-opacity=".7"/>
+  <text x="408" y="548" fill="#dce4ea" font-family="Arial, sans-serif" font-size="9">Follow-up assigned to the right team member</text>
+  <text x="1002" y="548" fill="#95a4b1" font-family="Arial, sans-serif" font-size="8" text-anchor="end">IN PROGRESS</text>
+  <circle cx="388" cy="580" r="7" fill="#7dc4ae" fill-opacity=".7"/>
+  <text x="408" y="584" fill="#dce4ea" font-family="Arial, sans-serif" font-size="9">A clear next action is ready for review</text>
+  <text x="1002" y="584" fill="#95a4b1" font-family="Arial, sans-serif" font-size="8" text-anchor="end">UP NEXT</text>
+  <text x="106" y="700" fill="#d3c4ad" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2">CUSTOMER RELATIONSHIPS / RESOURCE PLANNING / TEAM WORKFLOWS</text>
+</svg>

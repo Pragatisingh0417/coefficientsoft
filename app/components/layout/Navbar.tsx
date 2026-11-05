@@ -1,20 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Mail,
   Menu,
+  Phone,
   X,
 } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { siteConfig, socialLinks } from "../../data/site-config";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
+  { label: "Technology", href: "/technology" },
+  { label: "Growth", href: "/growth" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "About", href: "/about" },
-  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -23,11 +27,10 @@ const desktopLink =
 const primaryButton =
   "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-[#53d7ff]/35 bg-[#087fff] px-5 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(8,127,255,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#2690ff]";
 
-const socialLinks = [
-  { label: "Instagram profile link to be added", name: "instagram" },
-  { label: "Facebook profile link to be added", name: "facebook" },
-  { label: "LinkedIn profile link to be added", name: "linkedin" },
-];
+const configuredSocialLinks = socialLinks.flatMap(({ label, name }) => {
+  const href = siteConfig.social[name];
+  return href ? [{ label, name, href }] : [];
+});
 
 function isLinkActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -37,6 +40,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const previousPathname = useRef(pathname);
+  const showContactBar =
+    !!siteConfig.contactEmail || !!siteConfig.phone || configuredSocialLinks.length > 0;
 
   useLayoutEffect(() => {
     if (previousPathname.current === pathname) return;
@@ -49,28 +54,43 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="border-b border-white/10 bg-[#30343c] text-white">
-        <div className="mx-auto flex min-h-10 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
-          <a
-            className="inline-flex min-h-10 items-center gap-2 text-[12px] font-medium transition hover:text-[#8bdcff] sm:text-[13px]"
-            href="mailto:sales@coefficient.com"
-          >
-            <Mail size={15} aria-hidden="true" />
-            sales@coefficient.com
-          </a>
-          <div
-            aria-label="Social profiles"
-            className="flex items-center gap-2 sm:gap-2.5"
-            role="group"
-          >
-            {socialLinks.map(({ label, name }) => (
+      {showContactBar && (
+        <div className="border-b border-white/10 bg-[#30343c] text-white">
+          <div className="mx-auto flex min-h-10 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              {siteConfig.contactEmail && (
+                <a
+                  className="inline-flex min-h-10 items-center gap-2 text-[12px] font-medium transition hover:text-[#8bdcff] sm:text-[13px]"
+                  href={`mailto:${siteConfig.contactEmail}`}
+                >
+                  <Mail size={15} aria-hidden="true" />
+                  {siteConfig.contactEmail}
+                </a>
+              )}
+              {siteConfig.phone && (
+                <a
+                  className="inline-flex min-h-10 items-center gap-2 text-[12px] font-medium transition hover:text-[#8bdcff] sm:text-[13px]"
+                  href={`tel:${siteConfig.phone}`}
+                >
+                  <Phone size={15} aria-hidden="true" />
+                  {siteConfig.phone}
+                </a>
+              )}
+            </div>
+            <div
+              aria-label="Social profiles"
+              className="flex items-center gap-2 sm:gap-2.5"
+              role="group"
+            >
+            {configuredSocialLinks.map(({ label, name, href }) => (
               <a
-                aria-label={label}
+                aria-label={`${label} profile`}
                 className="grid size-7 place-items-center rounded-full bg-white text-[#15171c] sm:size-8"
-                href="#"
-                key={label}
-                onClick={(event) => event.preventDefault()}
-                title={label}
+                href={href}
+                key={name}
+                rel="noopener noreferrer"
+                target="_blank"
+                title={`${label} profile`}
               >
                 <svg
                   aria-hidden="true"
@@ -108,14 +128,25 @@ export default function Navbar() {
                 </svg>
               </a>
             ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
       <header className="sticky top-0 z-50 border-b border-white/[0.09] bg-[#070812]/90 backdrop-blur-xl">
         <nav className="mx-auto flex min-h-[82px] w-full max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8" aria-label="Main navigation">
-          <Link className="inline-flex shrink-0 items-center gap-2.5 text-[18px] font-bold tracking-[-0.05em]" href="/" aria-label="CoefficientSoft home">
-            <span className="grid size-9 place-items-center rounded-[10px] border-2 border-[#f5f7fb] text-[23px] font-extrabold text-blue">C</span>
-            <span>Coefficient<span className="text-blue">Soft</span></span>
+          <Link
+            className="inline-flex shrink-0 items-center transition-opacity hover:opacity-90"
+            href="/"
+            aria-label="CoefficientSoft home"
+          >
+            <Image
+              alt=""
+              className="h-auto w-[190px] sm:w-[210px]"
+              height={249}
+              priority
+              src="/images/brand/coefficientsoft-logo.png"
+              width={1704}
+            />
           </Link>
 
           <div className="hidden items-center gap-9 lg:flex">
@@ -135,7 +166,7 @@ export default function Navbar() {
           </div>
 
           <Link className="hidden min-h-11 items-center justify-center gap-2 rounded-md border border-[#53d7ff]/25 bg-[#101020] px-4 text-[14px] font-semibold transition hover:-translate-y-0.5 hover:border-[#ff28b9]/55 hover:bg-[#ff28b9]/[0.06] md:inline-flex" href="/contact">
-            Let&apos;s talk <ArrowUpRight size={16} aria-hidden="true" />
+            Start a Project <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
 
           <button
@@ -166,7 +197,7 @@ export default function Navbar() {
               );
             })}
             <Link className={`${primaryButton} mt-4`} href="/contact" onClick={() => setOpen(false)}>
-              Let&apos;s talk <ArrowUpRight size={16} aria-hidden="true" />
+              Start a Project <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         )}

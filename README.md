@@ -16,7 +16,23 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact and public business details
+
+Copy `.env.example` to `.env.local` for local development. Contact form delivery
+requires the server-only `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and
+`CONTACT_TO_EMAIL` values. Career form delivery uses `CAREERS_CONTACT_EMAIL`
+or falls back to `CONTACT_TO_EMAIL`. Until delivery is configured, the API
+returns an explicit unavailable response and the forms show an error instead
+of claiming that an enquiry was sent.
+
+The public phone and WhatsApp number are configured as `+91 9958775015`, as
+confirmed for this site. Set `NEXT_PUBLIC_CONTACT_PHONE` and
+`NEXT_PUBLIC_WHATSAPP_NUMBER` to override them for another environment. The
+public contact email, social profiles, and site URL are otherwise unset. The
+suggested `sales@coefficientsoft.com` address has not been assumed to be active.
+
+Portfolio entries are maintained in `app/data/projects.ts`. Current entries
+are labelled demonstrations, not client projects or case studies.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

@@ -1,18 +1,34 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { serviceOptions } from "../../data/division-services";
 
 const contactSchema = z.object({
   requestType: z.enum(["inquiry", "callback"]).default("inquiry"),
-  name: z.string().trim().min(2, "Please enter your name."),
-  email: z.string().trim().email("Please enter a valid email address."),
-  phone: z.string().trim().max(30).optional().or(z.literal("")),
+  name: z.string().trim().min(2, "Please enter your name.").max(120),
+  email: z.string().trim().email("Please enter a valid email address.").max(254),
+  phone: z
+    .string()
+    .trim()
+    .max(30)
+    .regex(/^[+0-9()\-\s.]*$/, "Please enter a valid phone number.")
+    .refine(
+      (value) => !value || value.replace(/\D/g, "").length >= 7,
+      "Please enter a valid phone number."
+    )
+    .optional()
+    .or(z.literal("")),
   company: z.string().trim().max(120).optional().or(z.literal("")),
-  service: z.string().trim().min(1, "Please choose a service."),
+  service: z
+    .string()
+    .trim()
+    .min(1, "Please choose a service.")
+    .refine((value) => serviceOptions.includes(value), "Please choose a valid service."),
   budget: z.string().trim().max(60).optional().or(z.literal("")),
   projectDescription: z
     .string()
     .trim()
-    .min(20, "Please describe the project in a bit more detail."),
+    .min(20, "Please describe the project in a bit more detail.")
+    .max(4000),
 });
 
 function escapeHtml(input: string) {
@@ -52,7 +68,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         message:
-          "The inquiry form is not connected yet. Please try again later or contact the site owner.",
+          "The inquiry form is not connected yet. Configure RESEND_API_KEY, RESEND_FROM_EMAIL, and CONTACT_TO_EMAIL on the server before accepting enquiries.",
       },
       { status: 503 }
     );

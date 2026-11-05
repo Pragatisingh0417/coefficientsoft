@@ -22,17 +22,27 @@ decorative imagery as `alt: ""`.
 | Services / full-bleed crystal hero | `servicesHeroArtwork` | `hero/crystal-artwork.webp` | 16:9 |
 | Home / connected experiences background | `homepageNetwork` | `home/network-background.webp` | 16:9 |
 | Home / lower technology spotlight | `homepageTechnology` | `about/liquid-sphere.webp` | 16:9 crop |
-| Home / software product capability | `homepageProduct` | `projects/product-interface-capability.jpg` | 16:10 |
+| Home / software product capability | `homepageProduct` | `projects/product-interface-capability.svg` | 16:10 |
 | Home / connected systems capability | `homepageSystems` | `services/custom-software-integrations.svg` | 16:10 |
-| Home / mobile applications capability | `homepageMobile` | `services/mobile-app.jpg` | 4:3 |
+| Portfolio / Digital Campaign Concept | `campaignConcept` | `projects/digital-campaign-concept.svg` | 16:10 |
+| Portfolio / Digital Product Interface | `productPortfolioConcept` | `projects/product-workspace-study.svg` | 16:10 |
+| Portfolio / Connected Business Systems | `systemsPortfolioConcept` | `projects/operations-flow-study.svg` | 16:10 |
+| Portfolio / Mobile Product Experience | `mobilePortfolioConcept` | `projects/mobile-product-experience.svg` | 16:10 |
+| Technology / e-commerce storefront | `technologyCommerce` | `services/commerce-storefront.svg` | 16:10 |
+| Technology / AI and workflow automation | `technologyAutomation` | `services/automation-workflow.svg` | 16:10 |
+| Technology / CRM and ERP workspace | `technologyCrm` | `services/customer-systems.svg` | 16:10 |
+| Technology / API integrations | `technologyApi` | `services/api-integrations-map.svg` | 16:10 |
+| Technology / custom software blueprint | `technologyCustomSoftware` | `services/custom-software-blueprint.svg` | 16:10 |
+| Header and footer logo / watermark | — | `brand/coefficientsoft-logo.png` | 6.84:1 |
+| Home / mobile applications capability | `homepageMobile` | `services/mobile-app-interface.svg` | 4:3 |
 | About / engineering approach sphere | `aboutSphere` | `about/liquid-sphere.webp` | 4:3 |
-| Services / Digital Marketing & Advertising | `servicesMarketing` | `services/Digital-Marketing-Advertising.jpg` | 3:2 |
-| Services / SaaS & Software Products | `servicesSoftware` | `services/saas.png` | 3:2 |
-| Services / Website Development | `servicesWebsite` | `services/website-development.jpg` | 3:2 |
-| Services / Mobile App Development | `servicesMobile` | `services/mobile-app.jpg` | 3:2 |
+| Services / Digital Marketing & Advertising | `servicesMarketing` | `projects/digital-campaign-concept.svg` | 3:2 |
+| Services / SaaS & Software Products | `servicesSoftware` | `services/saas-product-platform.svg` | 3:2 |
+| Services / Website Development | `servicesWebsite` | `careers/career-mentoring-session.jpg` | 3:2 |
+| Services / Mobile App Development | `servicesMobile` | `projects/mobile-product-experience.svg` | 3:2 |
 | Services / Custom Software & Integrations | `servicesIntegrations` | `services/custom-software-integrations.svg` | 3:2 |
 | Services / Career Counselling | `servicesCounselling` | `services/Career Counselling.jpg` | 3:2 |
-| About / engineering story banner | `aboutCollaboration` | `about/about-main.jpg` | 4:3 |
+| About / engineering story banner | `aboutCollaboration` | `about/team-collaboration.jpg` | 4:3 |
 | Careers / collaboration banner | `careersLearning` | `careers/career-mentoring-session.jpg` | 4:3 |
 | Contact / project conversation banner | `contactConversation` | `contact/contact-connections.svg` | 4:3 |
 
@@ -58,8 +68,11 @@ unavailable. The connected-experiences section uses an original network
 illustration as its image fallback, and the lower technology spotlight uses a
 custom faceted-technology illustration until the liquid sphere file is added.
 Product, marketing, mobile, and system visuals are original interface
-illustrations with no customer names or performance figures; they are
-illustrative capability imagery, not completed client work. To replace other
+illustrations without customer names or performance figures; they are
+illustrative capability imagery, not completed client work. The campaign concept
+is a manually designed speculative graphic, not a published client campaign.
+Use approved screenshots or photography to show actual completed work. The website service
+uses a developer collaboration photo. To replace other
 images, add files under their page folders and update the matching registry
 entry; the `AssetFrame` fallback remains available while a replacement is
 being prepared.
