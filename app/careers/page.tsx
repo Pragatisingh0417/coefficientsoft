@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,13 +11,14 @@ import PageBanner from "../components/layout/PageBanner";
 import InternshipInterestSection from "../components/sections/InternshipInterestSection";
 import { GuidanceRequestForm } from "../components/sections/CareerForms";
 import { careerFaqs } from "../data/careers";
+import { createPageMetadata } from "../data/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Careers & Internships | CoefficientSoft",
   description:
     "Explore internship interests and career guidance opportunities with CoefficientSoft.",
-  alternates: { canonical: "/careers" },
-};
+  path: "/careers",
+});
 
 const guidanceServices = [
   {

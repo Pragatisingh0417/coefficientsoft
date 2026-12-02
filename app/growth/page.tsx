@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import DivisionExperience from "../components/sections/DivisionExperience";
+import { createPageMetadata } from "../data/seo";
 import { growthServices } from "../data/division-services";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Digital Marketing & Creative Services | CoefficientSoft",
   description:
     "Digital marketing, SEO, Google and Meta advertising, social media, video production, branding, content, and lead-generation support.",
-  alternates: { canonical: "/growth" },
-};
+  path: "/growth",
+});
 
 export default function GrowthPage() {
   return (

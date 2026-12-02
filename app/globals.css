@@ -35,7 +35,7 @@
     min-height: 100vh;
     background: linear-gradient(180deg, #070812 0%, #0a0b18 52%, #070812 100%);
     color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -173,4 +173,46 @@ body:has(.home-three-page) .home-three-page #home-technology {
 
 body:has(.home-three-page) footer {
   background-color: rgba(7, 8, 18, 0.72);
+}
+
+header nav,
+button {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-poppins), sans-serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.site-footer h2 {
+  font-size: 0.6875rem;
 }

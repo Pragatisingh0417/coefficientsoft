@@ -1,25 +1,46 @@
 
 import type { Metadata } from "next";
+import { Poppins, Roboto } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
 import FloatingContactButtons from "./components/layout/FloatingContactButtons";
 import Navbar from "./components/layout/Navbar";
 import RouteExperience from "./components/layout/RouteExperience";
 import ScrollReveals from "./components/layout/ScrollReveals";
+import { createPageMetadata } from "./data/seo";
 import { siteConfig, socialLinks } from "./data/site-config";
 import "./globals.css";
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
+
+const homeTitle = "CoefficientSoft | Engineering Ideas into Reality";
+const homeDescription =
+  "CoefficientSoft builds digital products, software, websites, and growth-driven creative strategies to help businesses move forward.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "CoefficientSoft | Engineering Ideas into Reality",
-  description:
-    "CoefficientSoft builds digital products, software, websites, and growth-driven creative strategies to help businesses move forward.",
-  alternates: { canonical: "/" },
+  ...createPageMetadata({
+    title: homeTitle,
+    description: homeDescription,
+    path: "/",
+  }),
   openGraph: {
-    title: "CoefficientSoft | Engineering Ideas into Reality",
+    title: homeTitle,
     description:
       "Technology and business growth services, from software and digital products to marketing and creative production.",
-    url: siteConfig.url,
+    url: "/",
     siteName: siteConfig.name,
     type: "website",
   },
@@ -31,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${poppins.variable} ${roboto.variable}`}>
       <body>
         <div className="relative isolate min-h-screen">
           <RouteExperience />
@@ -40,7 +61,7 @@ export default function RootLayout({
           <ScrollReveals />
           {children}
           <FloatingContactButtons />
-          <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#070812] text-[#b0b7ca]">
+          <footer className="site-footer relative isolate overflow-hidden border-t border-white/10 bg-[#070812] text-[#b0b7ca]">
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_10%,rgba(8,127,255,0.14),transparent_35%),radial-gradient(ellipse_at_88%_20%,rgba(255,40,185,0.09),transparent_34%)]" />
             <div
               aria-hidden="true"

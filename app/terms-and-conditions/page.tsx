@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { createPageMetadata } from "../data/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Terms & Conditions | CoefficientSoft",
   description:
     "Draft website-use and service-enquiry terms for CoefficientSoft. Review with qualified counsel before publication.",
-  alternates: { canonical: "/terms-and-conditions" },
-};
+  path: "/terms-and-conditions",
+});
 
 const sections = [
   {

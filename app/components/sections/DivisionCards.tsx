@@ -71,7 +71,7 @@ export default function DivisionCards() {
               <p className="mb-3 text-[13px] leading-[1.6] text-[#c7c7c7]">
                 {description}
               </p>
-              <ul className="mb-4 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[11px] leading-[1.6] text-[#c7c7c7] min-[420px]:grid-cols-2">
+              <ul className="mb-4 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[14px] leading-[1.6] text-[#c7c7c7] min-[420px]:grid-cols-2">
                 {services.map((service) => (
                   <li className="flex items-start gap-2" key={service}>
                     <span
@@ -83,7 +83,7 @@ export default function DivisionCards() {
                 ))}
               </ul>
               <Link
-                className="inline-flex min-h-10 items-center gap-2 text-[12px] font-semibold text-[#d5e8ff] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+                className="inline-flex min-h-10 items-center gap-2 text-[14px] font-semibold text-[#d5e8ff] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
                 href={href}
               >
                 {cta} <ArrowUpRight size={15} aria-hidden="true" />

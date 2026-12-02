@@ -8,9 +8,15 @@ export const siteConfig = {
   phone: optionalValue(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+91 9958775015",
   whatsapp: optionalValue(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "+91 9958775015",
   social: {
-    instagram: optionalValue(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
-    facebook: optionalValue(process.env.NEXT_PUBLIC_FACEBOOK_URL),
-    linkedin: optionalValue(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+    instagram:
+      optionalValue(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ??
+      "https://www.instagram.com/coefficientsoft?evlk=MXZjdjNpOXg4Y2ZuYQ==",
+    facebook:
+      optionalValue(process.env.NEXT_PUBLIC_FACEBOOK_URL) ??
+      "https://www.facebook.com/profile.php?id=61597031163493",
+    linkedin:
+      optionalValue(process.env.NEXT_PUBLIC_LINKEDIN_URL) ??
+      "https://www.linkedin.com/company/coefficientsoft/",
   },
 };
 

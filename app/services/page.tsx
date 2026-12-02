@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,14 +17,15 @@ import {
 import AssetFrame from "../components/layout/AssetFrame";
 import ContactForm from "../components/sections/ContactForm";
 import ServicesHeroBanner from "../components/sections/ServicesHeroBanner";
+import { createPageMetadata } from "../data/seo";
 import { services } from "../data/services";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Technology & Digital Services | CoefficientSoft",
   description:
     "Explore software, website, mobile, integration, and digital marketing services from CoefficientSoft.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 const challenges = [
   {

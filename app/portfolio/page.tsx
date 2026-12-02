@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import PageBanner from "../components/layout/PageBanner";
 import ProjectGrid from "../components/sections/ProjectGrid";
+import { createPageMetadata } from "../data/seo";
 import { projects } from "../data/projects";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Portfolio & Demonstration Projects | CoefficientSoft",
   description:
     "Explore CoefficientSoft's digital product, software, website, and creative demonstrations. Project examples are labelled clearly and are not client case studies.",
-  alternates: { canonical: "/portfolio" },
-};
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   return (

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AssetFrame from "../../components/layout/AssetFrame";
+import { createPageMetadata } from "../../data/seo";
 import { projects } from "../../data/projects";
 
 type ProjectPageProps = {
@@ -19,11 +20,11 @@ export async function generateMetadata({
   const project = projects.find((item) => item.slug === slug);
   if (!project) return { title: "Project not found | CoefficientSoft" };
 
-  return {
+  return createPageMetadata({
     title: `${project.title} | CoefficientSoft`,
     description: project.description,
-    alternates: { canonical: `/portfolio/${project.slug}` },
-  };
+    path: `/portfolio/${project.slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "../data/seo";
 import { siteConfig } from "../data/site-config";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Privacy Policy | CoefficientSoft",
   description:
     "Draft privacy information for enquiries submitted through the CoefficientSoft website. Review and confirm operational details before publication.",
-  alternates: { canonical: "/privacy-policy" },
-};
+  path: "/privacy-policy",
+});
 
 const sections = [
   {

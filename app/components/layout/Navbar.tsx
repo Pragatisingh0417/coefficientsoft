@@ -55,7 +55,7 @@ export default function Navbar() {
   return (
     <>
       {showContactBar && (
-        <div className="border-b border-white/10 bg-[#30343c] text-white">
+        <div className="border-b border-white/10 bg-[#087fff] text-white">
           <div className="mx-auto flex min-h-10 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               {siteConfig.contactEmail && (

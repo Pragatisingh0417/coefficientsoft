@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,13 +10,14 @@ import {
   Workflow,
 } from "lucide-react";
 import PageBanner from "../components/layout/PageBanner";
+import { createPageMetadata } from "../data/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About CoefficientSoft",
   description:
     "Learn about CoefficientSoft's thoughtful approach to technology, product development, and business growth.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const principles = [
   {

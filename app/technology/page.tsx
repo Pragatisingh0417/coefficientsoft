@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import DivisionExperience from "../components/sections/DivisionExperience";
+import { createPageMetadata } from "../data/seo";
 import { technologyServices } from "../data/division-services";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Technology & Software Development | CoefficientSoft",
   description:
     "Website, e-commerce, SaaS, mobile, custom software, AI automation, CRM, and integration services shaped around your business needs.",
-  alternates: { canonical: "/technology" },
-};
+  path: "/technology",
+});
 
 export default function TechnologyPage() {
   return (
