@@ -8,11 +8,13 @@ export default function ServicesHeroBanner() {
   const artwork = siteImages.servicesHeroArtwork;
 
   return (
-    <header className="relative isolate min-h-[630px] overflow-hidden border-b border-white/10 bg-transparent sm:min-h-[660px] lg:min-h-[700px]">
-      <PageExperience variant="services" />
+    <header className="relative isolate min-h-0 overflow-hidden border-b border-white/10 bg-transparent md:min-h-[660px] lg:min-h-[700px]">
+      <div className="hidden md:block">
+        <PageExperience variant="services" />
+      </div>
 
       {artwork.src && (
-        <div className="pointer-events-none absolute right-[-55%] top-[22%] z-[2] aspect-square w-[75%] opacity-20 md:right-[1%] md:top-1/2 md:w-[51%] md:-translate-y-1/2 md:opacity-95">
+        <div className="pointer-events-none absolute right-[-55%] top-[22%] z-[2] hidden aspect-square w-[75%] opacity-20 md:right-[1%] md:top-1/2 md:block md:w-[51%] md:-translate-y-1/2 md:opacity-95">
           <Image
             src={artwork.src}
             alt=""
@@ -33,7 +35,7 @@ export default function ServicesHeroBanner() {
         className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_73%_38%,rgba(8,127,255,0.12),transparent_36%),radial-gradient(ellipse_at_90%_58%,rgba(139,46,255,0.11),transparent_34%),radial-gradient(ellipse_at_78%_77%,rgba(255,40,185,0.09),transparent_32%)]"
       />
 
-      <div className="relative z-20 mx-auto flex min-h-[630px] w-full max-w-[1440px] items-center px-5 pb-20 pt-16 sm:min-h-[660px] sm:px-8 lg:min-h-[700px] lg:px-14">
+      <div       className="relative z-20 mx-auto flex min-h-0 w-full max-w-[1440px] items-center px-5 pb-20 pt-12 md:min-h-[660px] md:px-8 md:pt-16 lg:min-h-[700px] lg:px-14">
         <div className="max-w-[700px]" data-reveal>
           <span className="inline-flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#d2d7e4] sm:text-[11px]">
             <span className="size-[7px] rounded-full bg-[#53d7ff] shadow-[0_0_14px_rgba(83,215,255,0.72)]" />

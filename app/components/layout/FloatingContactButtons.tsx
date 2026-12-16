@@ -21,6 +21,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { serviceOptions } from "../../data/division-services";
 import { siteConfig } from "../../data/site-config";
+import { submitEmailForm } from "../../lib/form-submit";
 
 const buttonBase =
   "grid size-[60px] place-items-center rounded-full text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:size-[68px]";
@@ -78,54 +79,30 @@ export default function FloatingContactButtons() {
   const submitCallback = async (values: CallbackValues) => {
     setFeedback(null);
 
-    let response: Response;
     try {
-      response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          requestType: "callback",
-          projectDescription:
-            "I would like to request a call back to discuss this service.",
-        }),
-      });
-    } catch {
-      setFeedback({
-        tone: "error",
-        message: "We could not reach the contact service. Please try again later.",
-      });
-      return;
-    }
-
-    let payload: { message?: string; errors?: Record<string, string[]> };
-    try {
-      payload = await response.json();
-    } catch {
-      setFeedback({
-        tone: "error",
-        message: "The contact service returned an unreadable response. Please try again later.",
-      });
-      return;
-    }
-
-    if (!response.ok) {
-      const firstError = Object.values(payload.errors ?? {})[0]?.[0];
+      const message = await submitEmailForm(
+        {
+          "Request type": "Call-back request",
+          Name: values.name,
+          Email: values.email,
+          Phone: values.phone || "Not provided",
+          Service: values.service,
+          Message: "I would like to request a call back to discuss this service.",
+        },
+        `Call-back request from ${values.name}`,
+        values.email
+      );
+      setFeedback({ tone: "success", message });
+      reset({ name: "", email: "", phone: "", service: "Not sure yet" });
+    } catch (error) {
       setFeedback({
         tone: "error",
         message:
-          firstError ??
-          payload.message ??
-          "Your call-back request could not be sent. Please try again.",
+          error instanceof Error
+            ? error.message
+            : "Your call-back request could not be sent. Please try again.",
       });
-      return;
     }
-
-    setFeedback({
-      tone: "success",
-      message: payload.message ?? "Your call-back request was sent successfully.",
-    });
-    reset({ name: "", email: "", phone: "", service: "Not sure yet" });
   };
 
   const closeDrawer = () => {
@@ -138,7 +115,7 @@ export default function FloatingContactButtons() {
       {(siteConfig.whatsapp || siteConfig.phone) && (
         <aside
           aria-label="Quick contact"
-          className="fixed bottom-5 right-20 z-[60] flex flex-row items-center gap-2 sm:bottom-8 sm:right-8 sm:flex-col sm:gap-5"
+          className="fixed bottom-5 right-5 z-[60] flex flex-row items-center gap-2 sm:bottom-8 sm:right-8 sm:flex-col sm:gap-5"
         >
           {siteConfig.whatsapp && (
             <a
@@ -167,7 +144,7 @@ export default function FloatingContactButtons() {
         aria-label="Open request a call back form"
         aria-controls="callback-drawer"
         aria-expanded={isOpen}
-        className="fixed bottom-5 right-5 z-[60] flex size-12 items-center justify-center rounded-full border border-[#53d7ff]/35 bg-[#087fff] text-sm font-semibold text-white shadow-[0_8px_30px_rgba(8,127,255,0.28)] transition hover:bg-[#2690ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:bottom-auto sm:right-0 sm:top-1/2 sm:size-auto sm:-translate-y-1/2 sm:rotate-180 sm:gap-2 sm:rounded-l-lg sm:rounded-r-none sm:px-3 sm:py-5 sm:[writing-mode:vertical-rl]"
+        className="fixed bottom-5 right-5 z-[60] hidden size-12 items-center justify-center rounded-full border border-[#53d7ff]/35 bg-[#087fff] text-sm font-semibold text-white shadow-[0_8px_30px_rgba(8,127,255,0.28)] transition hover:bg-[#2690ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:bottom-auto sm:right-0 sm:top-1/2 md:flex sm:size-auto sm:-translate-y-1/2 sm:rotate-180 sm:gap-2 sm:rounded-l-lg sm:rounded-r-none sm:px-3 sm:py-5 sm:[writing-mode:vertical-rl]"
         onClick={() => setIsOpen(true)}
         type="button"
       >

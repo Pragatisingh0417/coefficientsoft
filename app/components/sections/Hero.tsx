@@ -148,7 +148,7 @@ export default function Hero() {
                 animate: { opacity: 1, scale: 1, y: 0 },
                 transition: { duration: 1, delay: 0.18, ease: [0.22, 1, 0.36, 1] },
               })}
-          className="relative z-10 mx-auto block w-full max-w-[370px] md:max-w-none"
+          className="relative z-10 mx-auto hidden w-full max-w-[370px] md:block md:max-w-none"
         >
           <div className="relative aspect-square w-full">
             <div className="pointer-events-none absolute inset-[15%] rounded-full bg-blue/10 blur-3xl" />

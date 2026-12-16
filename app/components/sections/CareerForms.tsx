@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { careerStages, guidanceTopics, internshipTracks } from "../../data/careers";
+import { submitEmailForm } from "../../lib/form-submit";
 
 const internshipSchema = z.object({
   type: z.literal("internship"),
@@ -81,29 +82,41 @@ function Feedback({ feedback }: { feedback: FormFeedback | null }) {
 }
 
 async function postCareerRequest(values: InternshipValues | GuidanceValues) {
-  const response = await fetch("/api/careers", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(values),
-  });
-  let payload: { message?: string; errors?: Record<string, string[]> };
-  try {
-    payload = await response.json();
-  } catch {
-    throw new Error("The request service returned an unreadable response. Please try again later.");
-  }
-  if (!response.ok) {
-    const firstError = Object.values(payload.errors ?? {})[0]?.[0];
-    throw new Error(
-      firstError ??
-        payload.message ??
-        "Your request could not be sent. Please try again later."
+  if (values.type === "internship") {
+    const track =
+      internshipTracks.find((option) => option.id === values.track)?.title ??
+      values.track;
+    return submitEmailForm(
+      {
+        "Request type": "Internship enquiry",
+        Name: values.name,
+        Email: values.email,
+        Phone: values.phone || "Not provided",
+        Education: values.education,
+        "Preferred internship track": track,
+        Skills: values.skills,
+        "Portfolio, GitHub, or LinkedIn": values.profileUrl || "Not provided",
+        "Introduction or motivation": values.motivation,
+      },
+      `Internship enquiry from ${values.name}`,
+      values.email
     );
   }
-  if (typeof payload.message !== "string" || !payload.message.trim()) {
-    throw new Error("The request service did not confirm delivery. Please try again later.");
-  }
-  return payload.message;
+
+  return submitEmailForm(
+    {
+      "Request type": "Career guidance request",
+      Name: values.name,
+      Email: values.email,
+      "Preferred guidance topic": values.topic,
+      "Career stage": values.careerStage,
+      "Preferred contact method": values.preferredContact,
+      Phone: values.phone || "Not provided",
+      "Main question or goal": values.goal,
+    },
+    `Career guidance request from ${values.name}`,
+    values.email
+  );
 }
 
 export function InternshipApplicationForm({

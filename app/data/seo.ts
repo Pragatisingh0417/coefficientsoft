@@ -22,7 +22,7 @@ export function createPageMetadata({
       url: path,
       siteName: siteConfig.name,
       type: "website",
-    },
+    },  
     twitter: {
       card: "summary",
       title,

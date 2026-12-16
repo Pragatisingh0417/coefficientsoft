@@ -104,7 +104,7 @@ export default function PageBanner({
   );
 
   const artwork = fullPageBackdrop ? (
-    <div className="pointer-events-none absolute right-[-28%] top-[22%] z-[2] w-[76%] max-w-[390px] opacity-25 md:relative md:right-auto md:top-auto md:z-10 md:flex md:w-full md:max-w-none md:items-center md:justify-center md:opacity-100">
+    <div className="pointer-events-none absolute right-[-28%] top-[22%] z-[2] hidden w-[76%] max-w-[390px] opacity-25 md:relative md:right-auto md:top-auto md:z-10 md:flex md:w-full md:max-w-none md:items-center md:justify-center md:opacity-100">
       {heroArtwork?.src && (
         <Image
           src={heroArtwork.src}
@@ -119,7 +119,7 @@ export default function PageBanner({
       )}
     </div>
   ) : (
-    <div className="relative z-0 min-h-56 min-w-0">
+    <div className="relative z-0 hidden min-h-56 min-w-0 md:block">
       {variant === "services" && <SystemsIllustration />}
       <PageExperience variant={variant} />
     </div>
@@ -129,7 +129,7 @@ export default function PageBanner({
     <header
       className={`relative isolate overflow-hidden border-b border-white/10 ${
         fullPageBackdrop
-          ? "min-h-[calc(100svh-82px)] bg-transparent"
+          ? "min-h-0 bg-transparent md:min-h-[calc(100svh-82px)]"
           : "bg-[#070812]"
       }`}
     >
@@ -164,8 +164,8 @@ export default function PageBanner({
       <div
         className={`relative z-20 mx-auto grid w-full items-center gap-8 px-5 sm:px-8 ${
           fullPageBackdrop
-            ? "min-h-[calc(100svh-82px)] max-w-[1320px] grid-cols-1 py-16 md:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] md:gap-10 md:py-20 lg:gap-16"
-            : "min-h-[470px] max-w-[1320px] grid-cols-1 py-14 md:min-h-[520px] md:grid-cols-[minmax(0,1fr)_minmax(300px,0.9fr)] md:gap-12 md:py-16 lg:gap-20"
+            ? "min-h-0 max-w-[1320px] grid-cols-1 py-12 md:min-h-[calc(100svh-82px)] md:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] md:gap-10 md:py-20 lg:gap-16"
+            : "min-h-0 max-w-[1320px] grid-cols-1 py-12 md:min-h-[520px] md:grid-cols-[minmax(0,1fr)_minmax(300px,0.9fr)] md:gap-12 md:py-16 lg:gap-20"
         }`}
       >
         {copy}

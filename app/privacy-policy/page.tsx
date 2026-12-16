@@ -4,7 +4,7 @@ import { siteConfig } from "../data/site-config";
 export const metadata = createPageMetadata({
   title: "Privacy Policy | CoefficientSoft",
   description:
-    "Draft privacy information for enquiries submitted through the CoefficientSoft website. Review and confirm operational details before publication.",
+    "Privacy information for enquiries submitted through the CoefficientSoft website.",
   path: "/privacy-policy",
 });
 
@@ -19,7 +19,7 @@ const sections = [
   },
   {
     title: "Storage and service providers",
-    body: "The website's enquiry endpoints can send submissions through Resend when the required server-side credentials and recipient settings are configured. Confirm the provider configuration, access controls, and handling practices before accepting live submissions.",
+    body: "Contact, callback, internship, and career-guidance form submissions are sent through FormSubmit, a third-party form service, for delivery to info@coefficientsoft.com. FormSubmit processes submission data under its own privacy and retention terms.",
   },
   {
     title: "Cookies and analytics",

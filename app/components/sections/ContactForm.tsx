@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { serviceOptions } from "../../data/division-services";
+import { submitEmailForm } from "../../lib/form-submit";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
@@ -62,49 +63,32 @@ export default function ContactForm({
   const onSubmit = async (values: ContactFormValues) => {
     setFeedback(null);
 
-    let response: Response;
     try {
-      response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-    } catch {
-      setFeedback({
-        tone: "error",
-        message: "We could not reach the contact service. Please try again later.",
-      });
-      return;
-    }
-
-    let payload: { message?: string; errors?: Record<string, string[]> };
-    try {
-      payload = await response.json();
-    } catch {
-      setFeedback({
-        tone: "error",
-        message: "The contact service returned an unreadable response. Please try again later.",
-      });
-      return;
-    }
-
-    if (!response.ok) {
-      const firstError = Object.values(payload.errors ?? {})[0]?.[0];
+      const message = await submitEmailForm(
+        {
+          "Request type": "Project inquiry",
+          Name: values.name,
+          Email: values.email,
+          Phone: values.phone || "Not provided",
+          Company: values.company || "Not provided",
+          Service: values.service,
+          Budget: values.budget || "Not provided",
+          "Project description": values.projectDescription,
+        },
+        `Project inquiry from ${values.name}`,
+        values.email
+      );
+      setFeedback({ tone: "success", message });
+      reset();
+    } catch (error) {
       setFeedback({
         tone: "error",
         message:
-          firstError ??
-          payload.message ??
-          "Your inquiry could not be sent. Please try again.",
+          error instanceof Error
+            ? error.message
+            : "Your inquiry could not be sent. Please try again.",
       });
-      return;
     }
-
-    setFeedback({
-      tone: "success",
-      message: payload.message ?? "Your inquiry was sent successfully.",
-    });
-    reset();
   };
 
   return (

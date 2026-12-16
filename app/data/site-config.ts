@@ -4,7 +4,9 @@ export const siteConfig = {
   name: "CoefficientSoft",
   tagline: "Engineering Ideas into Reality.",
   url: optionalValue(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://coefficientsoft.vercel.app",
-  contactEmail: optionalValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  contactEmail:
+    optionalValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ??
+    "info@coefficientsoft.com",
   phone: optionalValue(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+91 9958775015",
   whatsapp: optionalValue(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "+91 9958775015",
   social: {
