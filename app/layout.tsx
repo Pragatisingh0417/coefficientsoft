@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Poppins, Roboto } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
+import Script from "next/script";
 import { Mail, MapPin, Phone } from "lucide-react";
 import FloatingContactButtons from "./components/layout/FloatingContactButtons";
 import Navbar from "./components/layout/Navbar";
@@ -197,6 +198,17 @@ From strategy to execution, we build solutions that help businesses move forward
           </div>
         </div>
       </body>
+      <Script
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-K4LTMWFF"
+        strategy="afterInteractive"
+      />
+      <Script id="google-tag-manager-data-layer" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}
+      </Script>
     </html>
   );
 }
