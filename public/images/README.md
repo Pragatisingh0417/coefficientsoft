@@ -36,7 +36,15 @@ decorative imagery as `alt: ""`.
 | Header and footer logo / watermark | — | `brand/coefficientsoft-logo.png` | 6.84:1 |
 | Home / mobile applications capability | `homepageMobile` | `services/mobile-app-interface.svg` | 4:3 |
 | About / engineering approach sphere | `aboutSphere` | `about/liquid-sphere.webp` | 4:3 |
-| Services / Digital Marketing & Advertising | `servicesMarketing` | `projects/digital-campaign-concept.svg` | 3:2 |
+| Services / Digital Marketing & Advertising | `servicesMarketing` | `services/Digital-Marketing-Advertising.jpg` | 16:9 |
+| Growth / Digital Marketing | `growthDigitalMarketing` | `growth/digital-marketing-team.jpg` | 16:10 |
+| Growth / Search Engine Optimization | `growthSeo` | `growth/seo-analytics-workspace.jpg` | 16:10 |
+| Growth / Google Ads & Meta Ads | `growthPaidCampaigns` | `growth/paid-campaign-team.jpg` | 16:10 |
+| Growth / Social Media Management | `growthSocialMedia` | `growth/social-media-colors.jpg` | 16:10 |
+| Growth / Content Creation | `growthContent` | `growth/content-planning-desk.jpg` | 16:10 |
+| Growth / Reels & Video Production | `growthVideo` | `growth/video-creator-studio.jpg` | 16:10 |
+| Growth / Branding & Graphic Design | `growthBranding` | `growth/brand-color-palette.jpg` | 16:10 |
+| Growth / Lead Generation | `growthLeadGeneration` | `growth/lead-generation-meeting.jpg` | 16:10 |
 | Services / SaaS & Software Products | `servicesSoftware` | `services/saas-product-platform.svg` | 3:2 |
 | Services / Website Development | `servicesWebsite` | `careers/career-mentoring-session.jpg` | 3:2 |
 | Services / Mobile App Development | `servicesMobile` | `projects/mobile-product-experience.svg` | 3:2 |
@@ -67,19 +75,32 @@ The hero uses the existing Three.js faceted crystal while its clean image is
 unavailable. The connected-experiences section uses an original network
 illustration as its image fallback, and the lower technology spotlight uses a
 custom faceted-technology illustration until the liquid sphere file is added.
-Product, marketing, mobile, and system visuals are original interface
-illustrations without customer names or performance figures; they are
-illustrative capability imagery, not completed client work. The campaign concept
-is a manually designed speculative graphic, not a published client campaign.
+Product, mobile, and system visuals are illustrative capability imagery, not
+completed client work. The marketing dashboard contains sample figures for
+illustrative purposes only, not actual client results. The campaign concept is
+a manually designed speculative graphic, not a published client campaign.
 Use approved screenshots or photography to show actual completed work. The website service
 uses a developer collaboration photo. To replace other
 images, add files under their page folders and update the matching registry
 entry; the `AssetFrame` fallback remains available while a replacement is
 being prepared.
 
-Folders are organized by page intent: `home/`, `services/`, `about/`, `projects/`,
-`careers/`, and `contact/`. For a future testimonial, add only genuine approved
-feedback to the typed `testimonials` array in `app/data/testimonials.ts`; include
+Growth page photos are downloaded locally from Unsplash and used under the
+[Unsplash License](https://unsplash.com/license). Source pages:
+
+- Digital marketing: https://unsplash.com/photos/w79mIrYKcK4
+- SEO analytics: https://unsplash.com/photos/shr_Xn8S8QU
+- Paid campaigns: https://unsplash.com/photos/KdeqA3aTnBY
+- Social media: https://unsplash.com/photos/CNbRsQj8mHQ
+- Content creation: https://unsplash.com/photos/cckf4TsHAuw
+- Video production: https://unsplash.com/photos/GRUhkcD9k8o
+- Branding: https://unsplash.com/photos/LPWl2pEVGKc
+- Lead generation: https://unsplash.com/photos/5U_28ojjgms
+
+Folders are organized by page intent: `home/`, `services/`, `growth/`, `about/`,
+`projects/`, `careers/`, and `contact/`. For a future testimonial, add only
+genuine approved feedback to the typed `testimonials` array in
+`app/data/testimonials.ts`; include
 the speaker's confirmed name and role/company only when permission to publish
 those details has been given. The section already renders a clear unpublished
 state while the array is empty.

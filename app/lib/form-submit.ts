@@ -1,5 +1,5 @@
 const formSubmitEndpoint =
-  "https://formsubmit.co/ajax/info@coefficientsoft.com";
+  "https://formsubmit.co/ajax/c405a9c58b3afeb2c94caac9d3ed80ba";
 
 type FormFields = Record<string, string | undefined>;
 

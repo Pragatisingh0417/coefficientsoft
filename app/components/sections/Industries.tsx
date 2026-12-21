@@ -79,14 +79,14 @@ export default function Industries() {
           </p>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map(({ title, description, examples, icon: Icon }, index) => (
+          {industries.map(({ title, description, examples, icon: Icon }) => (
             <article
               className="group min-h-[205px] border border-white/[0.12] bg-[#090b17]/95 p-5 transition duration-200 hover:-translate-y-1 hover:border-[#53d7ff]/40 hover:bg-[#0c1020]"
               key={title}
               data-reveal
             >
-              <div className="mb-5 flex items-center justify-between">
-                <span className="grid size-10 place-items-center rounded-lg border border-[#53d7ff]/20 bg-[linear-gradient(145deg,rgba(8,127,255,0.16),rgba(255,40,185,0.08))]">
+              <div className="mb-4 flex items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#53d7ff]/20 bg-[linear-gradient(145deg,rgba(8,127,255,0.16),rgba(255,40,185,0.08))]">
                   <Icon
                     className="text-[#70dfff]"
                     size={21}
@@ -94,11 +94,10 @@ export default function Industries() {
                     aria-hidden="true"
                   />
                 </span>
-                <span className="text-[10px] font-semibold tracking-[0.14em] text-[#76849b]">
-                  0{index + 1}
-                </span>
+                <h3 className="mb-0 pt-1 text-[16px] font-semibold leading-snug">
+                  {title}
+                </h3>
               </div>
-              <h3 className="mb-2 text-[16px] font-semibold">{title}</h3>
               <p className="mb-3 text-[12px] leading-[1.7] text-muted">
                 {description}
               </p>

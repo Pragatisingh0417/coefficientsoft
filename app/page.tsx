@@ -9,7 +9,6 @@ import { Code2, Compass, PanelsTopLeft, Rocket, Search } from "lucide-react";
 
 const processSteps = [
   {
-    number: "01",
     title: "Discovery",
     description:
       "We map the current workflow, the friction points, and the outcomes the product needs to enable.",
@@ -17,7 +16,6 @@ const processSteps = [
     icon: Search,
   },
   {
-    number: "02",
     title: "Strategy",
     description:
       "We agree on scope, priorities, technical direction, and a realistic path through the work.",
@@ -25,7 +23,6 @@ const processSteps = [
     icon: Compass,
   },
   {
-    number: "03",
     title: "Design",
     description:
       "We make the key journeys and product decisions clear before they become expensive to change.",
@@ -33,7 +30,6 @@ const processSteps = [
     icon: PanelsTopLeft,
   },
   {
-    number: "04",
     title: "Development",
     description:
       "We build in manageable steps, keeping the system understandable and the feedback loop open.",
@@ -41,7 +37,6 @@ const processSteps = [
     icon: Code2,
   },
   {
-    number: "05",
     title: "Launch & Support",
     description:
       "We prepare the agreed work for release, monitor it, and discuss ongoing support.",
@@ -110,17 +105,16 @@ export default function Home() {
           </div>
           <div className="relative">
             <div aria-hidden="true" className="pointer-events-none absolute bottom-10 left-[19px] top-10 w-px bg-gradient-to-b from-[#53d7ff]/60 via-blue/35 to-[#ff28b9]/35 sm:hidden" />
-            <div aria-hidden="true" className="pointer-events-none absolute left-[8%] right-[8%] top-8 hidden h-px bg-gradient-to-r from-[#53d7ff]/35 via-blue/70 to-[#ff28b9]/55 lg:block" />
-            <ol className="relative m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5">
-              {processSteps.map(({ number, title, description, deliverable, icon: Icon }) => (
-                <li className="group relative min-h-[250px] border border-white/[0.12] bg-[#090b17]/95 px-5 py-5 transition-colors hover:border-[#53d7ff]/45 hover:bg-[#0c1020] max-sm:ml-8" key={number} data-reveal>
-                  <div className="relative z-10 mb-5 flex items-center justify-between">
-                    <span className="grid size-11 place-items-center rounded-full border border-[#53d7ff]/45 bg-[#101020] text-[#72dfff] shadow-[0_0_24px_rgba(8,127,255,0.16)]">
+            <div aria-hidden="true" className="pointer-events-none absolute left-[8%] right-[8%] top-8 hidden h-px bg-gradient-to-r from-[#53d7ff]/35 via-blue/70 to-[#ff28b9]/55 2xl:block" />
+            <ol className="relative m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+              {processSteps.map(({ title, description, deliverable, icon: Icon }) => (
+                <li className="group relative min-h-[250px] border border-white/[0.12] bg-[#090b17]/95 px-5 py-5 transition-colors hover:border-[#53d7ff]/45 hover:bg-[#0c1020] max-sm:ml-8" key={title} data-reveal>
+                  <div className="relative z-10 mb-5 flex min-w-0 items-center gap-3">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-[#53d7ff]/45 bg-[#101020] text-[#72dfff] shadow-[0_0_24px_rgba(8,127,255,0.16)]">
                       <Icon aria-hidden="true" size={19} strokeWidth={1.7} />
                     </span>
-                    <span className="text-[11px] font-semibold tracking-[0.14em] text-[#78859a]">{number}</span>
+                    <h3 className="home-process-step-title mb-0 min-w-0 font-semibold leading-tight tracking-[-0.04em]">{title}</h3>
                   </div>
-                  <h3 className="mb-2.5 text-[19px] font-semibold tracking-[-0.04em]">{title}</h3>
                   <p className="mb-5 text-[13px] leading-[1.75] text-muted">{description}</p>
                   <div className="border-t border-white/10 pt-3">
                     <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.15em] text-[#53d7ff]">TYPICAL OUTPUT</span>

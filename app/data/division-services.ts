@@ -110,7 +110,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Bring channels, content, and campaigns into a clearer marketing plan, with priorities and measures agreed to fit your context.",
     icon: Megaphone,
-    image: siteImages.servicesMarketing,
+    image: siteImages.growthDigitalMarketing,
   },
   {
     id: "search-engine-optimization",
@@ -119,7 +119,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Review technical foundations, page structure, and useful content opportunities to support organic search visibility over time.",
     icon: Search,
-    image: siteImages.servicesMarketing,
+    image: siteImages.growthSeo,
   },
   {
     id: "google-meta-ads",
@@ -128,7 +128,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Develop campaign structure, creative direction, and landing-page alignment for Google and Meta advertising, with reporting based on agreed goals.",
     icon: Target,
-    image: siteImages.servicesMarketing,
+    image: siteImages.growthPaidCampaigns,
   },
   {
     id: "social-media-management",
@@ -137,7 +137,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Plan channel priorities, content themes, publishing rhythms, and community touchpoints that reflect your brand and available capacity.",
     icon: Share2,
-    image: siteImages.aboutCollaboration,
+    image: siteImages.growthSocialMedia,
   },
   {
     id: "content-creation",
@@ -146,7 +146,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Develop content concepts and copy for your website, campaigns, and social channels, shaped around your brand voice and audience needs.",
     icon: FileText,
-    image: siteImages.aboutCollaboration,
+    image: siteImages.growthContent,
   },
   {
     id: "reels-video-production",
@@ -155,7 +155,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Plan, produce, and edit short-form video content and reels for your platforms, with scope and production requirements agreed in advance.",
     icon: Video,
-    image: siteImages.careersLearning,
+    image: siteImages.growthVideo,
   },
   {
     id: "branding-graphic-design",
@@ -164,7 +164,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Develop or refine visual identity elements and campaign graphics so your brand communicates consistently across its digital touchpoints.",
     icon: Palette,
-    image: siteImages.aboutCollaboration,
+    image: siteImages.growthBranding,
   },
   {
     id: "lead-generation",
@@ -173,7 +173,7 @@ export const growthServices: DivisionService[] = [
     detail:
       "Review the audience journey, offer, landing pages, and follow-up process to identify practical ways to support qualified enquiries.",
     icon: PlugZap,
-    image: siteImages.servicesMarketing,
+    image: siteImages.growthLeadGeneration,
   },
 ] as const;
 
