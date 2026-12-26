@@ -16,6 +16,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
+import { serviceOptions as centralizedServiceOptions } from "./service-config";
 import { siteImages, type SiteImage } from "./site-images";
 
 export type DivisionService = {
@@ -179,10 +180,4 @@ export const growthServices: DivisionService[] = [
 
 export const allDivisionServices = [...technologyServices, ...growthServices];
 
-export const serviceOptions = [
-  ...allDivisionServices.map(({ title }) => title),
-  "Digital Marketing & Advertising",
-  "SaaS & Software Products",
-  "Career Counselling",
-  "Not sure yet",
-];
+export const serviceOptions = centralizedServiceOptions;

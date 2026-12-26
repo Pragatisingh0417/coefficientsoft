@@ -10,6 +10,7 @@ import Navbar from "./components/layout/Navbar";
 import RouteExperience from "./components/layout/RouteExperience";
 import ScrollReveals from "./components/layout/ScrollReveals";
 import { createPageMetadata } from "./data/seo";
+import { serviceCategories } from "./data/service-config";
 import { siteConfig, socialLinks } from "./data/site-config";
 import "./globals.css";
 
@@ -102,13 +103,15 @@ From strategy to execution, we build solutions that help businesses move forward
               </div>
               {[
                 {
-                  heading: "TECHNOLOGY",
+                  heading: "SERVICES",
                   links: [
-                    ["Technology", "/technology"],
-                    ["Websites", "/technology#website-development"],
-                    ["E-commerce", "/technology#ecommerce-development"],
-                    ["SaaS & Software", "/technology#saas-development"],
-                    ["Mobile Applications", "/technology#mobile-app-development"],
+                    ...serviceCategories.map(({ name, id }) => [
+                      name,
+                      `/services#${id}`,
+                    ] as [string, string]),
+                    ["Technology Overview", "/technology"],
+                    ["Growth Overview", "/growth"],
+                    ["View All Services", "/services"],
                   ],
                 },
                 {

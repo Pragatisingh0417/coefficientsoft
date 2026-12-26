@@ -67,6 +67,68 @@
   html {
     scroll-behavior: auto;
   }
+
+  @keyframes integration-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 34px rgba(8, 127, 255, 0.18);
+    }
+    50% {
+      box-shadow: 0 0 72px rgba(83, 215, 255, 0.34);
+    }
+  }
+
+  .integration-pulse {
+    animation: integration-pulse 2.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .integration-pulse {
+      animation: none;
+    }
+  }
+}
+
+@keyframes nav-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.nav-dropdown-enter {
+  animation: nav-dropdown-in 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  transform-origin: top center;
+}
+
+.nav-dropdown-heading {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nav-dropdown-item {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.nav-dropdown-description {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown-enter {
+    animation: none;
+  }
 }
 
 @layer components {
@@ -121,6 +183,61 @@ body:has(.services-cosmic-page) .services-cosmic-page main > section:first-child
 
 body:has(.services-cosmic-page) footer {
   background-color: rgba(7, 8, 18, 0.72);
+}
+
+body:has(.service-detail-page) footer {
+  background-color: rgba(7, 8, 18, 0.82);
+}
+
+.service-detail-page {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.service-detail-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgba(83, 215, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(83, 215, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 86%);
+}
+
+.service-detail-page > section {
+  position: relative;
+  background-color: rgba(7, 8, 18, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.service-detail-page > section:nth-of-type(even) {
+  background:
+    linear-gradient(110deg, rgba(12, 17, 35, 0.22), rgba(18, 13, 37, 0.16)),
+    rgba(7, 8, 18, 0.1);
+}
+
+.service-detail-page > section:first-of-type {
+  background:
+    radial-gradient(circle at 76% 38%, rgba(8, 127, 255, 0.08), transparent 34%),
+    linear-gradient(110deg, rgba(7, 8, 18, 0.16), rgba(12, 13, 28, 0.1));
+}
+
+.service-detail-page .card-depth,
+.service-detail-page article,
+.service-detail-page details,
+.service-detail-page [class*="border-white/10"] {
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-detail-page {
+    background-attachment: scroll;
+  }
 }
 
 body:has(.home-three-page) .home-three-page > section {

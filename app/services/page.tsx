@@ -14,11 +14,11 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
-import AssetFrame from "../components/layout/AssetFrame";
+import ServiceIcon from "../components/services/ServiceIcon";
 import ContactForm from "../components/sections/ContactForm";
 import ServicesHeroBanner from "../components/sections/ServicesHeroBanner";
 import { createPageMetadata } from "../data/seo";
-import { services } from "../data/services";
+import { serviceCategories } from "../data/service-config";
 
 export const metadata = createPageMetadata({
   title: "Technology & Digital Services | CoefficientSoft",
@@ -212,9 +212,9 @@ export default function ServicesPage() {
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#53d7ff]">AREAS OF SUPPORT</span>
               <h2 className="mb-0 mt-4 text-[clamp(40px,5vw,65px)] leading-[1.06] tracking-[-0.055em]">
-                Six services.
+                29 focused services.
                 <br />
-                <span className="bg-gradient-to-r from-[#53d7ff] to-[#ff28b9] bg-clip-text text-transparent">One thoughtful approach.</span>
+                <span className="bg-gradient-to-r from-[#53d7ff] to-[#ff28b9] bg-clip-text text-transparent">Four clear categories.</span>
               </h2>
             </div>
             <p className="mb-1 max-w-[355px] text-[14px] leading-[1.9] text-muted">
@@ -223,38 +223,37 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div id="service-list" className="flex scroll-mt-28 flex-col gap-14 md:gap-[72px]">
-            {services.map(({ id, number, title, detail, outcome, image, icon: Icon }, index) => (
-              <article
-                id={id}
-                className="grid scroll-mt-28 grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-12 lg:gap-20"
-                key={id}
-                data-reveal
-              >
-                <AssetFrame
-                  asset={image}
-                  className={`aspect-[3/2] w-full border border-white/15 bg-[#101020] shadow-[0_18px_55px_rgba(0,0,0,0.18)] ${index % 2 === 1 ? "md:order-2" : ""}`}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  fallback={
-                    <div className={`absolute inset-0 grid place-items-center bg-gradient-to-br ${index % 2 === 0 ? "from-[#16182c] via-[#0b0c19] to-[#101020]" : "from-[#1a1230] via-[#0b0c19] to-[#121629]"}`}>
-                      <span className="absolute left-4 top-4 text-[10px] tracking-[0.1em] text-[#bec9d8]">{number}</span>
-                      <span className="absolute inset-[16%_14%] -skew-y-[6deg] border border-blue/30 bg-gradient-to-br from-white/[0.04] to-transparent" />
-                      <span className="relative grid size-[76px] place-items-center rounded-full border border-[#53d7ff]/50 bg-[#101020]/90 text-[#53d7ff]">
-                        <Icon size={34} strokeWidth={1.2} aria-hidden="true" />
-                      </span>
-                    </div>
-                  }
-                />
-                <div className={index % 2 === 1 ? "md:order-1" : ""}>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7d8999]">SERVICE {number}</span>
-                  <h3 className="mb-3.5 mt-4 text-[clamp(29px,3.6vw,44px)] leading-[1.06] tracking-[-0.055em]">{title}</h3>
-                  <p className="max-w-[480px] text-[14px] leading-[1.85] text-muted">{detail}</p>
-                  <p className="mt-4 max-w-[480px] text-[14px] leading-[1.85] text-[#d1d9e5]">{outcome}</p>
-                  <Link className="mt-5 inline-flex items-center gap-2 text-[12px] text-[#d5e8ff] transition-all hover:gap-3 hover:text-white" href="#services-enquiry">
-                    Ask about this service <ArrowUpRight size={17} aria-hidden="true" />
-                  </Link>
+          <div id="service-list" className="flex scroll-mt-28 flex-col gap-16 md:gap-24">
+            {serviceCategories.map((category) => (
+              <section id={category.id} className="scroll-mt-28" key={category.id} data-reveal>
+                <div className="mb-7 flex items-start gap-4">
+                  <span className="grid size-11 shrink-0 place-items-center border border-[#53d7ff]/30 bg-[#087fff]/10 text-[#53d7ff]">
+                    <category.icon aria-hidden="true" size={21} strokeWidth={1.6} />
+                  </span>
+                  <div>
+                    <h3 className="mb-2 text-[clamp(28px,3vw,38px)] leading-[1.1] tracking-[-0.04em]">{category.name}</h3>
+                    <p className="mb-0 max-w-[620px] text-[13px] leading-[1.75] text-muted">{category.description}</p>
+                  </div>
                 </div>
-              </article>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {category.services.map((service) => (
+                    <Link
+                      className="group flex min-h-[96px] items-center gap-4 border border-white/10 bg-[#0b0c19]/70 p-5 transition hover:border-[#53d7ff]/35 hover:bg-[#087fff]/[0.07]"
+                      href={`/services/${service.slug}`}
+                      key={service.slug}
+                    >
+                      <span className="grid size-11 shrink-0 place-items-center border border-[#53d7ff]/25 text-[#53d7ff]">
+                        <ServiceIcon brandAsset={service.brandAsset} icon={service.icon} label={service.name} size={22} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[14px] font-semibold text-[#edf3fb]">{service.name}</span>
+                        <span className="mt-1 block text-[12px] leading-[1.55] text-muted">{service.intro}</span>
+                      </span>
+                      <ArrowUpRight aria-hidden="true" className="shrink-0 text-[#53d7ff] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={16} />
+                    </Link>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </section>
@@ -541,7 +540,7 @@ export default function ServicesPage() {
               <ContactForm
                 compact
                 defaultBudget="Not sure yet"
-                defaultService="Website Development"
+                defaultService="Custom Website Development"
               />
             </div>
           </div>

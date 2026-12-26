@@ -10,7 +10,9 @@ import {
   Workflow,
 } from "lucide-react";
 import PageBanner from "../components/layout/PageBanner";
+import ImageStorySection from "../components/sections/ImageStorySection";
 import { createPageMetadata } from "../data/seo";
+import { siteImages } from "../data/site-images";
 
 export const metadata = createPageMetadata({
   title: "About CoefficientSoft",
@@ -96,6 +98,34 @@ export default function AboutPage() {
             </p>
           </div>
         </section>
+
+        <ImageStorySection
+          description="The work moves through a connected sequence: understand the context, make the idea tangible, and keep improving what is useful."
+          eyebrow="THE COEFFICIENTSOFT WAY"
+          items={[
+            {
+              title: "Understand",
+              description:
+                "Ask useful questions about the people, workflow, and real constraint.",
+              image: siteImages.aboutCollaboration,
+            },
+            {
+              title: "Create",
+              description:
+                "Turn shared context into clear interfaces, systems, and decisions.",
+              image: siteImages.careersLearning,
+            },
+            {
+              title: "Improve",
+              description:
+                "Review, test, and refine the work as needs and evidence change.",
+              image: siteImages.growthDigitalMarketing,
+            },
+          ]}
+          link={{ label: "Explore our approach", href: "/contact" }}
+          title="Ideas become useful through clear collaboration."
+          variant="cards"
+        />
 
         <section className="border-y border-white/10 bg-[radial-gradient(ellipse_at_8%_18%,rgba(8,127,255,0.11),transparent_38%),rgba(16,16,32,0.58)] py-20 md:py-28">
           <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">

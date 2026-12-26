@@ -1,4 +1,5 @@
 import Industries from "./components/sections/Industries";
+import ImageStorySection from "./components/sections/ImageStorySection";
 import Contact from "./components/sections/Contact";
 import DivisionLanding from "./components/sections/DivisionLanding";
 import Hero from "./components/sections/Hero";
@@ -6,6 +7,7 @@ import Projects from "./components/sections/Projects";
 import Services from "./components/sections/Services";
 import Testimonials from "./components/sections/Testimonials";
 import { Code2, Compass, PanelsTopLeft, Rocket, Search } from "lucide-react";
+import { siteImages } from "./data/site-images";
 
 const processSteps = [
   {
@@ -51,6 +53,33 @@ export default function Home() {
       <Hero />
       <DivisionLanding />
       <Services />
+      <ImageStorySection
+        description="We connect discovery, product thinking, engineering, and clear communication so every next decision is tied to a useful business outcome."
+        eyebrow="HOW WE WORK"
+        items={[
+          {
+            title: "Understand the work",
+            description:
+              "Begin with the people, workflow, constraints, and current friction.",
+            image: siteImages.aboutCollaboration,
+          },
+          {
+            title: "Shape a practical path",
+            description:
+              "Agree on scope, priorities, architecture, and a realistic sequence.",
+            image: siteImages.careersLearning,
+          },
+          {
+            title: "Build and improve",
+            description:
+              "Develop in reviewable steps, test the important journeys, and refine.",
+            image: siteImages.growthDigitalMarketing,
+          },
+        ]}
+        link={{ label: "Explore our services", href: "/services" }}
+        title="Useful digital work starts with clear thinking."
+        variant="split"
+      />
       <Industries />
       <Projects />
       <section className="border-y border-white/10 bg-transparent py-20 md:py-28" id="why-coefficientsoft">

@@ -10,7 +10,7 @@ export default function RouteExperience() {
     return <PageExperience fullPage variant="homeBackground" />;
   }
 
-  if (pathname === "/services") {
+  if (pathname.startsWith("/services")) {
     return <PageExperience fullPage variant="servicesBackground" />;
   }
 

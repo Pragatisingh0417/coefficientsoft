@@ -15,7 +15,7 @@ export const siteConfig = {
       "https://www.instagram.com/coefficientsoft?evlk=MXZjdjNpOXg4Y2ZuYQ==",
     facebook:
       optionalValue(process.env.NEXT_PUBLIC_FACEBOOK_URL) ??
-      "https://www.facebook.com/profile.php?id=61597031163493",
+      "https://www.facebook.com/share/1DCZ3FaynC/",
     linkedin:
       optionalValue(process.env.NEXT_PUBLIC_LINKEDIN_URL) ??
       "https://www.linkedin.com/company/coefficientsoft/",

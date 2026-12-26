@@ -50,7 +50,7 @@ decorative imagery as `alt: ""`.
 | Services / Mobile App Development | `servicesMobile` | `projects/mobile-product-experience.svg` | 3:2 |
 | Services / Custom Software & Integrations | `servicesIntegrations` | `services/custom-software-integrations.svg` | 3:2 |
 | Services / Career Counselling | `servicesCounselling` | `services/Career Counselling.jpg` | 3:2 |
-| About / engineering story banner | `aboutCollaboration` | `about/team-collaboration.jpg` | 4:3 |
+| About / engineering story banner | `aboutCollaboration` | `about/aboutCollaboration.jpg` | 4:3 |
 | Careers / collaboration banner | `careersLearning` | `careers/career-mentoring-session.jpg` | 4:3 |
 | Contact / project conversation banner | `contactConversation` | `contact/contact-connections.svg` | 4:3 |
 

@@ -1,6 +1,7 @@
 
 import type { MetadataRoute } from "next";
 import { projects } from "./data/projects";
+import { allServices } from "./data/service-config";
 import { siteConfig } from "./data/site-config";
 
 export const dynamic = "force-static";
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/growth",
     "/portfolio",
     "/services",
+    ...allServices.map(({ slug }) => `/services/${slug}`),
     "/about",
     "/careers",
     "/contact",

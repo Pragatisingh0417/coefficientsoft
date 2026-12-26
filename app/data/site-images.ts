@@ -193,11 +193,12 @@ export const siteImages = {
     aspectRatio: "3 / 2",
   },
   aboutCollaboration: {
-    src: "/images/about/team-collaboration.jpg",
-    filename: "about/team-collaboration.jpg",
+    src: "/images/about/aboutCollaboration.jpg",
+    filename: "about/aboutCollaboration.jpg",
     alt: "A team collaborating around computers in a shared workspace",
     aspectRatio: "4 / 3",
   },
+  
   careersLearning: {
     src: "/images/careers/career-mentoring-session.jpg",
     filename: "careers/career-mentoring-session.jpg",
